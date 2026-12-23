@@ -8,7 +8,7 @@ const money = (n) =>
   new Intl.NumberFormat("en-IE", { style: "currency", currency: SHOP.currency, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 const link = (p) => `product.html?p=${p.id}`;
 const picture = (p, side, sizes, extra = "") =>
-  `<img src="img/${p.id}-${side}-560.webp" srcset="img/${p.id}-${side}-560.webp 560w, img/${p.id}-${side}.webp 1000w" sizes="${sizes}" width="1000" height="1000" alt="${p[side]}" ${extra}>`;
+  `<img src="img/${p.id}-${side}-750.webp" srcset="img/${p.id}-${side}-750.webp 750w, img/${p.id}-${side}.webp 1500w" sizes="${sizes}" width="1500" height="2000" alt="${p[side]}" ${extra}>`;
 
 /* ---------- bag ---------- */
 
@@ -58,7 +58,7 @@ function drawBag() {
           const step = (d, label, sign, off) =>
             `<button data-step="${d}" data-id="${p.id}" data-size="${l.size}" aria-label="${label} ${p.name}, size ${l.size}" ${off ? "disabled" : ""}>${sign}</button>`;
           return `<div class="line">
-            <a href="${link(p)}" style="background:${p.field}">${picture(p, "back", "96px")}</a>
+            <a href="${link(p)}">${picture(p, "back", "96px")}</a>
             <div><b>${p.name}</b><span>${p.type}, size ${l.size}</span>
               <div class="qty">${step(-1, "Remove one", "−")}<span>${l.qty}</span>${step(1, "Add one", "+", l.qty >= MAX)}</div></div>
             <b>${money(p.price * l.qty)}</b></div>`;
@@ -107,7 +107,7 @@ addEventListener("storage", (e) => e.key === KEY && drawBag());
 
 const card = (p) => `
   <article class="card">
-    <a class="shot" href="${link(p)}" style="background:${p.field}">
+    <a class="shot" href="${link(p)}">
       ${picture(p, "back", "(max-width:700px) 92vw, 31vw", 'loading="lazy"')}
       ${picture(p, "front", "(max-width:700px) 92vw, 31vw", 'loading="lazy" class="alt" aria-hidden="true"')}
     </a>
@@ -132,8 +132,8 @@ if (main) {
     document.title = `${p.name} ${p.type} | Outer Sect`;
     main.innerHTML = `
       <section class="piece">
-        <div class="stage" style="background:${p.field}">
-          <div id="view">${picture(p, "back", "(max-width:900px) 100vw, 58vw")}</div>
+        <div class="stage">
+          <div id="view">${picture(p, "back", "(max-width:900px) 100vw, 45vw")}</div>
           <div class="sides" role="group" aria-label="Side shown">
             <button data-side="back" aria-pressed="true">Back</button><button data-side="front" aria-pressed="false">Front</button>
           </div>
@@ -147,14 +147,14 @@ if (main) {
           </div></fieldset>
           <button class="button wide">Add to bag</button>
           <ul><li>${p.type} in ${p.colour.toLowerCase()}</li>${p.details.map((d) => `<li>${d}</li>`).join("")}</ul>
-          <p class="small">The pictures are drawings of the design. Photos of the real piece will replace them. <a href="info.html">Sizing, delivery and returns</a></p>
+          <p class="small">The pictures are digital previews, made by adding our design to a stock photo. The real piece may look different, and photos of it will replace these. <a href="info.html">Sizing, delivery and returns</a></p>
         </form>
       </section>
       <section class="band"><h2>Also in the first drop</h2><div class="grid two">${PRODUCTS.filter((o) => o !== p).map(card).join("")}</div></section>`;
     $(".sides").addEventListener("click", (e) => {
       const side = e.target.dataset.side;
       if (!side) return;
-      $("#view").innerHTML = picture(p, side, "(max-width:900px) 100vw, 58vw");
+      $("#view").innerHTML = picture(p, side, "(max-width:900px) 100vw, 45vw");
       for (const b of e.currentTarget.children) b.setAttribute("aria-pressed", b.dataset.side === side);
     });
     $(".buy").addEventListener("submit", (e) => {
