@@ -1,0 +1,8 @@
+# Only what is listed with ! is public on the shop's server. Everything else stays private.
+/*
+!/*.html
+!/css
+!/js
+!/img
+!/fonts
+!/jade

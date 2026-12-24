@@ -1,5 +1,7 @@
 import { SHOP, PRODUCTS } from "./products.js";
 
+// GitHub Pages can't take orders, so the copy there stays a preview.
+const open = SHOP.ordersOpen && !location.hostname.endsWith(".github.io");
 const KEY = "outer-sect-bag";
 const MAX = 10;
 const $ = (s, el = document) => el.querySelector(s);
@@ -28,6 +30,7 @@ function saveBag(bag) {
     localStorage.setItem(KEY, JSON.stringify(bag));
   } catch {}
   drawBag();
+  dispatchEvent(new Event("bag"));
 }
 function setQty(id, size, change) {
   const bag = readBag();
@@ -97,11 +100,18 @@ document.addEventListener("click", (e) => {
     openBag();
   }
 
-  if (t.id === "checkout" && !SHOP.ordersOpen) {
+  if (t.id === "checkout" && open) location.href = "checkout.html";
+  else if (t.id === "checkout") {
     $("#checkout-note").textContent = "Orders aren’t open yet, so nothing has been ordered or charged. Your bag stays saved on this device.";
   }
 });
 addEventListener("storage", (e) => e.key === KEY && drawBag());
+
+if (open) {
+  const notice = $(".notice"), bagButton = $("header [data-bag]");
+  if (notice) notice.textContent = "Preview shop. You can send an order request, and nothing is charged.";
+  bagButton?.insertAdjacentHTML("beforebegin", '<a href="account.html">Account</a>');
+}
 
 /* ---------- product cards ---------- */
 
@@ -192,3 +202,5 @@ if (main) {
 }
 
 drawBag();
+
+export { readBag, saveBag, find };

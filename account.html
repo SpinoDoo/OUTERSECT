@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Only files from this site may load, and no inline scripts may run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account | Outer Sect</title>
+<meta name="description" content="Your Outer Sect account.">
+<!-- Preview: remove this line when the shop opens, so search engines can list it. -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Account | Outer Sect">
+<meta property="og:description" content="Your Outer Sect account.">
+<meta property="og:image" content="https://spinodoo.github.io/OUTERSECT/img/share.jpg">
+<meta name="theme-color" content="#0b0c0b">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="notice">Preview shop. Orders aren’t open yet and prices may change.</p>
+<header>
+<a class="logo" href="index.html">Outer Sect</a>
+<a href="index.html#shop">Shop</a>
+<a href="info.html">Info</a>
+<button data-bag>Bag <span data-count>0</span></button>
+</header>
+<main id="main">
+<div class="band plain">
+<h1>Account</h1>
+<noscript><p>Accounts need JavaScript.</p></noscript>
+<section id="problem" data-view hidden><p></p></section>
+<section id="signed-out" class="pair" data-view hidden>
+<form id="login" class="form">
+<h2>Sign in</h2>
+<label>Email<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
+<button class="button">Sign in</button>
+<p role="status"></p>
+<p class="small">Forgot your password? Write to us from your account’s email address (see <a href="privacy.html">Privacy</a>) and we’ll send you a link to set a new one.</p>
+</form>
+<form id="register" class="form">
+<h2>Create an account</h2>
+<label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Email<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+<label>Password, at least 12 characters<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+<button class="button">Create account</button>
+<p role="status"></p>
+<p class="small">You can also order without an account. <a href="privacy.html">How we use your details</a></p>
+</form>
+</section>
+<section id="reset" data-view hidden>
+<form class="form">
+<h2>Set a new password</h2>
+<label>Your account’s email<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+<label>New password, at least 12 characters<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+<button class="button">Save and sign in</button>
+<p role="status"></p>
+</form>
+</section>
+<section id="signed-in" data-view hidden>
+<p id="hello"></p>
+<form id="logout"><button class="text">Sign out</button><p role="status"></p></form>
+<h2>Your order requests</h2>
+<div id="orders"></div>
+<form id="change" class="form">
+<h2>Change password</h2>
+<label>Current password<input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
+<label>New password, at least 12 characters<input type="password" name="next" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+<button class="button">Change password</button>
+<p role="status"></p>
+</form>
+<form id="export" class="form"><h2>Your data</h2><p>Download everything we keep about your account.</p><button class="button">Download my data</button><p role="status"></p></form>
+<form id="delete" class="form">
+<h2>Delete account</h2>
+<p>This removes your account and any requests we haven’t accepted. It can’t be undone.</p>
+<label>Password<input type="password" name="password" autocomplete="current-password" maxlength="200" required></label>
+<button class="button">Delete my account</button>
+<p role="status"></p>
+</form>
+</section>
+</div>
+</main>
+<footer>
+<nav aria-label="Footer"><a href="index.html#shop">Shop</a><a href="index.html#underwear">Underwear</a><a href="index.html#story">The name</a><a href="info.html">Sizing, delivery and returns</a><a href="info.html#privacy">Privacy</a></nav>
+<p class="logo">Outer Sect</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test server/*.test.js",
+    "setup": "node server/setup.js"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

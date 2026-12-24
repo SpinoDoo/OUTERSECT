@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Only files from this site may load, and no inline scripts may run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders | Outer Sect</title>
+<meta name="description" content="For the shop’s owner.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Orders | Outer Sect">
+<meta property="og:description" content="For the shop’s owner.">
+<meta property="og:image" content="https://spinodoo.github.io/OUTERSECT/img/share.jpg">
+<meta name="theme-color" content="#0b0c0b">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/orders.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="index.html">Outer Sect</a>
+</header>
+<main id="main">
+<div class="band plain">
+<h1>Orders</h1>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<form id="owner-login" class="form" hidden>
+<p>For the shop’s owner only.</p>
+<label>Owner key<input type="password" name="key" autocomplete="current-password" maxlength="200" required></label>
+<label>6-digit code from your authenticator app<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+<button class="button">Sign in</button>
+<p role="status"></p>
+</form>
+<section id="owner" hidden>
+<p id="counts"></p>
+<div class="actions"><button class="text" id="refresh">Refresh</button><form id="owner-logout"><button class="text">Sign out everywhere</button><p role="status"></p></form></div>
+<div id="list"></div>
+<form id="reset-link" class="form">
+<h2>Customer forgot their password</h2>
+<p>Make a link for them to set a new one. Send it only to the email on their account.</p>
+<label>Customer’s email<input type="email" name="email" autocomplete="off" maxlength="254" required></label>
+<button class="button">Make link</button>
+<p role="status"></p>
+<div id="reset-result"></div>
+</form>
+</section>
+</div>
+</main>
+</body>
+</html>

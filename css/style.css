@@ -108,3 +108,23 @@ dialog::backdrop{background:rgb(0 0 0/.7)}
 @media(max-width:560px){.grid.two,.grid.four{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){header .logo{font-size:16px}header{gap:0 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+.plain>section,.plain>div,.plain>form{width:100%}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
+.form{display:grid;gap:16px;max-width:30em;align-content:start}
+.form label{display:grid;gap:6px;font-weight:600}
+.form input,.form select,.form textarea,.order select,#reset-result input{width:100%;min-height:48px;padding:10px 12px;background:var(--panel);color:var(--silver);border:1.5px solid var(--silver);border-radius:0;font:inherit}
+.form input[readonly]{opacity:.7}
+.form .button{justify-self:start}.button:disabled{opacity:.5;cursor:default}
+[role=status]:empty{display:none}
+.trap{position:absolute!important;left:-9999px}
+#signed-in{display:grid;gap:16px}
+.order{display:grid;gap:10px;padding-block:20px;border-top:1.5px solid var(--silver)}
+.order h2,.order h3{font-size:22px;margin:0}.order p,.order li{overflow-wrap:anywhere}
+.order .note{white-space:pre-wrap;border-left:3px solid var(--gold);padding-left:12px}
+.order select{width:auto}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+/* The footer has the same link, and there's no room for four links on a phone. */
+@media(max-width:560px){header:has([href="account.html"]) [href="info.html"]{display:none}}

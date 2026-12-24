@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outer-sect",
+  "main": "server/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // The pages are served from this folder. .assetsignore decides which files are public.
+  "assets": { "directory": ".", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    // server/setup.js fills in the id. It is not a secret.
+    { "binding": "DB", "database_name": "outer-sect", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "server/migrations" }
+  ],
+  // Daily clean-up of expired sessions and old order requests.
+  "triggers": { "crons": ["17 3 * * *"] },
+  // Off, so visitors' addresses and details are not kept in logs.
+  "observability": { "enabled": false }
+}

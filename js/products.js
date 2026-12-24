@@ -6,7 +6,7 @@
 
 export const SHOP = {
   currency: "EUR",
-  ordersOpen: false, // the bag works, but checkout only explains that orders are closed
+  ordersOpen: true, // false stops new accounts and order requests everywhere
 };
 
 const BRIEFS = {
