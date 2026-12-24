@@ -8,7 +8,7 @@ const money = (n) =>
   new Intl.NumberFormat("en-IE", { style: "currency", currency: SHOP.currency, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 const link = (p) => `product.html?p=${p.id}`;
 const picture = (p, side, sizes, extra = "") =>
-  `<img src="img/${p.id}-${side}-750.webp" srcset="img/${p.id}-${side}-750.webp 750w, img/${p.id}-${side}.webp 1500w" sizes="${sizes}" width="1500" height="2000" alt="${p[side]}" ${extra}>`;
+  `<img src="img/${p.id}-${side}-750.webp" srcset="img/${p.id}-${side}-750.webp 750w, img/${p.id}-${side}.webp 1500w" sizes="${sizes}" width="1500" height="${p.wide ? 1200 : 2000}" alt="${p[side]}" ${extra}>`;
 
 /* ---------- bag ---------- */
 
@@ -107,7 +107,7 @@ addEventListener("storage", (e) => e.key === KEY && drawBag());
 
 const card = (p) => `
   <article class="card">
-    <a class="shot" href="${link(p)}">
+    <a class="shot${p.wide ? " wide" : ""}" href="${link(p)}">
       ${picture(p, "back", "(max-width:700px) 92vw, 31vw", 'loading="lazy"')}
       ${picture(p, "front", "(max-width:700px) 92vw, 31vw", 'loading="lazy" class="alt" aria-hidden="true"')}
     </a>
@@ -118,8 +118,32 @@ const card = (p) => `
     </div>
   </article>`;
 
+const bundleOf = (p) => PRODUCTS.find((b) => b.includes?.includes(p.id));
+const separately = (b) => b.includes.reduce((n, id) => n + find(id).price, 0);
+
 const grid = $("#products");
-if (grid) grid.innerHTML = PRODUCTS.map(card).join("");
+if (grid) grid.innerHTML = PRODUCTS.filter((p) => p.collection === "drop").map(card).join("");
+
+const seals = $("#seals");
+if (seals) {
+  const all = PRODUCTS.filter((p) => p.collection === "seals");
+  const b = all.find((p) => p.includes);
+  seals.innerHTML = `
+    <article class="bundle">
+      <a class="shot wide" href="${link(b)}">${picture(b, "back", "(max-width:900px) 92vw, 55vw", 'loading="lazy"')}${picture(b, "front", "(max-width:900px) 92vw, 55vw", 'loading="lazy" class="alt" aria-hidden="true"')}</a>
+      <div>
+        <h3><a href="${link(b)}">${b.name}</a></h3>
+        <p class="price">${money(b.price)} <small>${money(separately(b))} bought separately</small></p>
+        <p>${b.story}</p>
+        <p><b>Add all four in your size</b></p>
+        <div class="sizes" role="group" aria-label="Add ${b.name} to your bag">
+          ${b.sizes.map((s) => `<button data-quick="${b.id}" data-size="${s}" aria-label="Add size ${s}">${s}</button>`).join("")}
+        </div>
+      </div>
+    </article>
+    <h3 class="sub">Or one pair at a time</h3>
+    <div class="grid four">${all.filter((p) => !p.includes).map(card).join("")}</div>`;
+}
 
 /* ---------- product page ---------- */
 
@@ -129,10 +153,11 @@ if (main) {
   if (!p) {
     main.innerHTML = `<section class="band plain"><h1>That piece isn’t here</h1><p>It may have been renamed or retired.</p><a class="button" href="index.html#shop">See the first drop</a></section>`;
   } else {
+    const bundle = bundleOf(p);
     document.title = `${p.name} ${p.type} | Outer Sect`;
     main.innerHTML = `
       <section class="piece">
-        <div class="stage">
+        <div class="stage${p.wide ? " wide" : ""}">
           <div id="view">${picture(p, "back", "(max-width:900px) 100vw, 45vw")}</div>
           <div class="sides" role="group" aria-label="Side shown">
             <button data-side="back" aria-pressed="true">Back</button><button data-side="front" aria-pressed="false">Front</button>
@@ -140,17 +165,18 @@ if (main) {
         </div>
         <form class="buy">
           <h1>${p.name}</h1>
-          <p class="price">${money(p.price)}</p>
+          <p class="price">${money(p.price)}${p.includes ? ` <small>${money(separately(p))} bought separately</small>` : ""}</p>
           <p>${p.story}</p>
           <fieldset><legend>Size</legend><div class="sizes">
             ${p.sizes.map((s) => `<label><input type="radio" name="size" value="${s}" required><span>${s}</span></label>`).join("")}
           </div></fieldset>
           <button class="button wide">Add to bag</button>
+          ${bundle ? `<p><a href="${link(bundle)}">Get all four pairs for ${money(bundle.price)}</a> instead of ${money(separately(bundle))}.</p>` : ""}
           <ul><li>${p.type} in ${p.colour.toLowerCase()}</li>${p.details.map((d) => `<li>${d}</li>`).join("")}</ul>
-          <p class="small">The pictures are digital previews, made by adding our design to a stock photo. The real piece may look different, and photos of it will replace these. <a href="info.html">Sizing, delivery and returns</a></p>
+          <p class="small">${p.wide ? "The pictures are drawn previews, not photos." : "The pictures are digital previews, made by adding our design to a stock photo."} The real piece may look different, and photos of it will replace these. <a href="info.html">Sizing, delivery and returns</a></p>
         </form>
       </section>
-      <section class="band"><h2>Also in the first drop</h2><div class="grid two">${PRODUCTS.filter((o) => o !== p).map(card).join("")}</div></section>`;
+      <section class="band"><h2>${p.wide ? "More jade seals" : "Also in the first drop"}</h2><div class="grid ${p.wide ? "four" : "two"}">${PRODUCTS.filter((o) => o !== p && o.collection === p.collection).map(card).join("")}</div></section>`;
     $(".sides").addEventListener("click", (e) => {
       const side = e.target.dataset.side;
       if (!side) return;
